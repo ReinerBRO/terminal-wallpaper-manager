@@ -1,0 +1,120 @@
+# terminal-wallpaper-manager example configuration
+# Copy this file to one of:
+#   - ~/.config/twm/config.yaml
+#   - ./config.yaml
+# Or pass it explicitly with: twm --config /path/to/config.yaml ...
+
+log_level: INFO
+
+# State files used for rotation history and cursor persistence.
+state_dir: ~/Library/Application Support/twm
+
+# How many recent selections twm should remember per terminal backend.
+history_size: 50
+
+defaults:
+  # Shared image directories. Individual terminal sections can override this.
+  images:
+    - ~/Pictures/Wallpapers/shared
+
+  # Recurse into subdirectories while scanning for images.
+  recursive: true
+
+  # random | no_repeat | sequential | weighted
+  strategy: no_repeat
+
+  background:
+    # Global defaults used when a terminal section omits a field.
+    opacity: 1.0
+    fit: contain
+    blur: 0.0
+    alignment: center
+    repeat: false
+    enabled: true
+
+scheduler:
+  # The daemon command always runs when invoked.
+  # This flag exists as a descriptive config switch for your own tooling.
+  enabled: true
+
+  # Fallback interval for terminals that do not define interval_seconds.
+  default_interval_seconds: 1800
+
+  # Delay the first automatic rotation after daemon startup.
+  startup_delay_seconds: 5
+
+terminals:
+  terminal:
+    enabled: true
+
+    # Use a Terminal.app profile that you already use for new windows.
+    # twm updates this profile's BackgroundImageBookmark and then reapplies it
+    # to running windows via AppleScript.
+    profile: Basic
+
+    images:
+      - ~/Pictures/Wallpapers/terminal
+
+    recursive: true
+    strategy: no_repeat
+    interval_seconds: 1800
+
+    background:
+      opacity: 1.0      # Terminal.app ignores this.
+      fit: contain      # Terminal.app ignores this.
+      blur: 0.0         # Terminal.app ignores this.
+      alignment: center # Terminal.app ignores this.
+      repeat: false     # Terminal.app ignores this.
+      enabled: true
+
+  iterm2:
+    enabled: true
+
+    images:
+      - ~/Pictures/Wallpapers/iterm2
+
+    recursive: true
+    strategy: weighted
+    interval_seconds: 900
+
+    # Either profile or profile_guid can be used.
+    # If both are omitted, twm targets the default profile.
+    profile: Default
+    # profile_guid: FB02F7FF-77B5-417B-B82A-1B404640147F
+
+    # Optional per-image weighting for the weighted strategy.
+    weights:
+      ~/Pictures/Wallpapers/iterm2/focus.jpg: 3.0
+      ~/Pictures/Wallpapers/iterm2/calm.jpg: 1.5
+
+    background:
+      # Approximated through iTerm2 profile Blend.
+      opacity: 0.85
+      fit: cover
+      blur: 0.0         # iTerm2 backend ignores this.
+      alignment: center # iTerm2 backend ignores this.
+      repeat: false     # iTerm2 backend ignores this.
+      enabled: true
+
+  ghostty:
+    enabled: true
+
+    images:
+      - ~/Pictures/Wallpapers/ghostty
+
+    recursive: true
+    strategy: sequential
+    interval_seconds: 1200
+
+    # Optional override. If omitted, twm prefers:
+    #   1. ~/Library/Application Support/com.mitchellh.ghostty/config
+    #   2. ~/.config/ghostty/config
+    # config_path: ~/.config/ghostty/config
+
+    background:
+      opacity: 0.9
+      fit: cover
+      blur: 0.0
+      alignment: center
+      repeat: false
+      enabled: true

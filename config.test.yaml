@@ -1,0 +1,60 @@
+log_level: WARNING
+state_dir: /tmp/twm-test-state
+history_size: 10
+
+defaults:
+  images:
+    - /tmp/twm-test-images
+  recursive: true
+  strategy: no_repeat
+  background:
+    opacity: 1.0
+    fit: contain
+    blur: 0.0
+    alignment: center
+    repeat: false
+    enabled: true
+
+scheduler:
+  enabled: true
+  default_interval_seconds: 60
+  startup_delay_seconds: 2
+
+terminals:
+  terminal:
+    enabled: true
+    profile: Basic
+    images:
+      - /tmp/twm-test-images
+    recursive: true
+    strategy: no_repeat
+    interval_seconds: 60
+    background:
+      opacity: 1.0
+      fit: contain
+      enabled: true
+
+  iterm2:
+    enabled: true
+    profile: Default
+    images:
+      - /tmp/twm-test-images
+    recursive: true
+    strategy: random
+    interval_seconds: 60
+    background:
+      opacity: 0.85
+      fit: cover
+      enabled: true
+
+  ghostty:
+    enabled: true
+    images:
+      - /tmp/twm-test-images
+    recursive: true
+    strategy: sequential
+    interval_seconds: 60
+    background:
+      opacity: 0.9
+      fit: cover
+      enabled: true

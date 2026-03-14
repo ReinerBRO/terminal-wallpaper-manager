@@ -1,0 +1,405 @@
+/* ═══════════════════════════════════════════════════════════
+   TWM TUI — Claude Light Aesthetic
+
+   Palette (matching claude.ai):
+     Cream bg       #F5F0E8  (page background)
+     White surface  #FFFFFF  (cards, inputs, panels)
+     Warm border    #E8E0D4  (borders, dividers)
+     Light sand     #EDE8E0  (sidebar, subtle bg)
+     Terracotta     #C4704A  (primary accent)
+     Soft coral     #D4845A  (hover, secondary accent)
+     Dark text      #3D3024  (primary text)
+     Mid text       #8C7E6E  (secondary text)
+     Sage green     #5A8A5E  (success/ok)
+     Dusty rose     #B85C5C  (warning/error)
+   ═══════════════════════════════════════════════════════════ */
+
+Screen {
+    background: #F5F0E8;
+    color: #3D3024;
+}
+
+/* ── App chrome ── */
+
+#app-header {
+    dock: top;
+    height: 3;
+    background: #FFFFFF;
+    color: #C4704A;
+    text-style: bold;
+    content-align: center middle;
+    padding: 1 2;
+    border-bottom: hkey #E8E0D4;
+}
+
+#app-footer {
+    dock: bottom;
+    height: 1;
+    background: #FFFFFF;
+    color: #8C7E6E;
+    padding: 0 2;
+}
+
+/* ── Main layout ── */
+
+#main-layout {
+    height: 1fr;
+}
+
+/* ── Sidebar ── */
+
+#sidebar {
+    width: 26;
+    dock: left;
+    background: #EDE8E0;
+    border-right: vkey #E8E0D4;
+    padding: 1 0;
+}
+
+#sidebar > ListItem {
+    padding: 0 2;
+    height: 3;
+    color: #8C7E6E;
+}
+
+#sidebar > ListItem:hover {
+    background: #F5F0E8;
+    color: #C4704A;
+}
+
+#sidebar > ListItem.-active {
+    background: #F5F0E8;
+    color: #C4704A;
+}
+
+ListView > ListItem.--highlight {
+    background: #F5F0E8;
+    color: #C4704A;
+}
+
+/* ── Content area ── */
+
+#content {
+    width: 1fr;
+    padding: 2 3;
+    background: #F5F0E8;
+}
+
+/* ── Typography ── */
+
+.page-title {
+    text-style: bold;
+    color: #C4704A;
+    padding: 0 0 1 0;
+}
+
+.section-title {
+    text-style: bold;
+    color: #D4845A;
+    padding: 2 0 1 0;
+}
+
+.text-muted {
+    color: #8C7E6E;
+}
+
+.text-accent {
+    color: #C4704A;
+}
+
+/* ── Field rows ── */
+
+.field-row {
+    height: auto;
+    padding: 0 0 1 0;
+}
+
+.field-row > Label {
+    padding: 0 0 0 1;
+    color: #8C7E6E;
+}
+
+.field-row > Input {
+    width: 56;
+    background: #FFFFFF;
+    color: #3D3024;
+    border: round #E8E0D4;
+}
+
+.field-row > Input:focus {
+    border: round #C4704A;
+}
+
+.field-row > Select {
+    width: 40;
+    background: #FFFFFF;
+    border: round #E8E0D4;
+}
+
+.field-row > Select:focus {
+    border: round #C4704A;
+}
+
+/* ── Switches ── */
+
+Switch {
+    background: #E8E0D4;
+}
+
+Switch.-on {
+    background: #E8E0D4;
+}
+
+Switch.-on > .switch--slider {
+    color: #C4704A;
+}
+
+/* ── Buttons ── */
+
+Button {
+    background: #FFFFFF;
+    color: #3D3024;
+    border: round #E8E0D4;
+    min-width: 16;
+    margin: 0 1 0 0;
+}
+
+Button:hover {
+    background: #F5F0E8;
+    color: #C4704A;
+    border: round #C4704A;
+}
+
+Button:focus {
+    border: round #C4704A;
+}
+
+Button.-primary {
+    background: #C4704A;
+    color: #FFFFFF;
+    border: round #C4704A;
+    text-style: bold;
+}
+
+Button.-primary:hover {
+    background: #D4845A;
+    border: round #D4845A;
+}
+
+Button.-error {
+    background: #FFFFFF;
+    color: #B85C5C;
+    border: round #B85C5C;
+}
+
+Button.-error:hover {
+    background: #B85C5C;
+    color: #FFFFFF;
+}
+
+/* ── Terminal cards (dashboard) ── */
+
+.terminal-card {
+    height: auto;
+    padding: 1 2;
+    margin: 0 0 1 0;
+    background: #FFFFFF;
+    border: round #E8E0D4;
+}
+
+.terminal-card:hover {
+    border: round #C4704A;
+}
+
+.card-title {
+    text-style: bold;
+    color: #C4704A;
+    padding: 0 0 1 0;
+}
+
+.card-detail {
+    color: #8C7E6E;
+}
+
+.card-value {
+    color: #3D3024;
+}
+
+/* ── Status badges ── */
+
+.status-enabled {
+    color: #5A8A5E;
+}
+
+.status-disabled {
+    color: #8C7E6E;
+}
+
+.status-running {
+    color: #C4704A;
+}
+
+/* ── Doctor summary ── */
+
+.doctor-summary {
+    height: auto;
+    padding: 1 2;
+    margin: 1 0;
+    background: #FFFFFF;
+    border: round #E8E0D4;
+}
+
+.doctor-ok {
+    color: #5A8A5E;
+    text-style: bold;
+}
+
+.doctor-warn {
+    color: #B85C5C;
+    text-style: bold;
+}
+
+.doctor-hint {
+    color: #8C7E6E;
+}
+
+/* ── Gallery ── */
+
+#gallery-filter {
+    width: 36;
+    background: #FFFFFF;
+    border: round #E8E0D4;
+}
+
+#gallery-refresh {
+    margin: 0 0 0 1;
+}
+
+#gallery-scroll {
+    height: 1fr;
+    margin: 1 0;
+}
+
+#gallery-table {
+    height: 1fr;
+    background: #FFFFFF;
+}
+
+DataTable {
+    background: #FFFFFF;
+    color: #3D3024;
+}
+
+DataTable > .datatable--header {
+    background: #EDE8E0;
+    color: #C4704A;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #F5F0E8;
+    color: #C4704A;
+}
+
+DataTable > .datatable--hover {
+    background: #F5F0E8 80%;
+}
+
+/* ── Scheduler ── */
+
+#sched-scroll {
+    height: 1fr;
+}
+
+.daemon-status {
+    padding: 1 2;
+    margin: 1 0 0 0;
+    background: #FFFFFF;
+    border: round #E8E0D4;
+}
+
+/* ── About page ── */
+
+.about-brand {
+    color: #C4704A;
+    text-style: bold;
+    padding: 0 0 1 0;
+}
+
+.about-version {
+    color: #D4845A;
+}
+
+.about-info {
+    color: #8C7E6E;
+    padding: 0 0 0 2;
+}
+
+.about-key {
+    color: #C4704A;
+}
+
+.about-separator {
+    color: #E8E0D4;
+    padding: 1 0;
+}
+
+/* ── Scrollbars ── */
+
+VerticalScroll > .scrollbar {
+    background: #EDE8E0;
+}
+
+VerticalScroll > .scrollbar--slider {
+    color: #E8E0D4;
+}
+
+VerticalScroll > .scrollbar--slider:hover {
+    color: #C4704A;
+}
+
+/* ── Input ── */
+
+Input {
+    background: #FFFFFF;
+    color: #3D3024;
+    border: round #E8E0D4;
+}
+
+Input:focus {
+    border: round #C4704A;
+}
+
+Input > .input--placeholder {
+    color: #8C7E6E 50%;
+}
+
+/* ── Select ── */
+
+Select {
+    background: #FFFFFF;
+    border: round #E8E0D4;
+}
+
+Select:focus {
+    border: round #C4704A;
+}
+
+SelectOverlay {
+    background: #FFFFFF;
+    color: #3D3024;
+    border: round #E8E0D4;
+}
+
+SelectOverlay > .option-list--option-highlighted {
+    background: #F5F0E8;
+    color: #C4704A;
+}
+
+/* ── Notifications ── */
+
+Toast {
+    background: #FFFFFF;
+    color: #3D3024;
+    border: round #C4704A;
+}
